@@ -10,7 +10,7 @@ variable "instance_type" {
 
 variable "ami_name" {
   type    = string
-  default = "defaul-ami-rhel7-name" 
+  default = "defaul-ami-rhel7-name"
 }
 
 variable "base_ami" {

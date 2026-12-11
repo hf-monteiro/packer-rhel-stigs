@@ -4,9 +4,9 @@ build {
   source "source.amazon-ebs.vm" {
     ssh_username = "ec2-user"
   }
-  
+
   provisioner "file" {
-    source = "../ansible_rhel7_stig"
+    source      = "../ansible_rhel7_stig"
     destination = "/tmp/"
   }
 
@@ -19,7 +19,7 @@ build {
       "ansible-playbook -i /tmp/ansible_rhel7_stig/inventory -c local --tags low_severity --skip-tags sudo_remove_nopasswd /tmp/ansible_rhel7_stig/apply_stigs.yml",
       "ansible-playbook -i /tmp/ansible_rhel7_stig/inventory -c local --tags medium_severity --skip-tags sudo_remove_nopasswd /tmp/ansible_rhel7_stig/apply_stigs.yml",
       "ansible-playbook -i /tmp/ansible_rhel7_stig/inventory -c local --tags high_severity --skip-tags sudo_remove_nopasswd /tmp/ansible_rhel7_stig/apply_stigs.yml"
-      ]
+    ]
   }
 
 }
