@@ -85,3 +85,7 @@ ansible-playbook -i inventory -c local \
   --skip-tags "sudo_remove_nopasswd" \
   ansible_rhel7_stig/apply_stigs.yml
 ```
+
+## License
+
+Released under the [MIT License](LICENSE). The `ansible_rhel7_stig/roles/rhel7_stig` role is generated content from the [ComplianceAsCode](https://github.com/ComplianceAsCode/content) project and remains under the BSD-3-Clause license; see `meta/main.yml`.
