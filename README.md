@@ -1,5 +1,7 @@
 # RHEL 7 DISA STIG Image Hardening (Packer)
 
+[![CI](https://github.com/hf-monteiro/packer-rhel-stigs/actions/workflows/ci.yml/badge.svg)](https://github.com/hf-monteiro/packer-rhel-stigs/actions/workflows/ci.yml)
+
 Packer and Ansible pipeline for building a DISA STIG-compliant Red Hat Enterprise Linux 7 AMI on AWS. Applies CAT I, II, and III security controls via Ansible roles.
 
 ## Architecture
