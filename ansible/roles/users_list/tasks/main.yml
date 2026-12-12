@@ -3,7 +3,7 @@
   user:
     name: "{{item.name}}"
     password: "{{item.password | password_hash('sha512', 'A512') }}"
-    update_password: "{{item.update_password | default(always) }}"
+    update_password: "{{item.update_password | default('always') }}"
     uid: "{{item.uid}}"
     home: "{{item.home}}"
     create_home: "{{item.create_home | bool }}"

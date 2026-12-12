@@ -5,17 +5,17 @@ variable "region" {
 
 variable "instance_type" {
   type    = string
-  default = "t3.micro" #EC2 size
+  default = "t3.medium" #EC2 size (the STIG role runs dnf and aide; t3.micro is too small)
 }
 
 variable "ami_name" {
   type    = string
-  default = "defaul-ami-rhel7-name"
+  default = "rhel9-stig"
 }
 
 variable "base_ami" {
   type    = string
-  default = "ami-00000w0000" #AMI ID information (you can find that information on your AWS account)
+  default = "ami-00000w0000" #RHEL 9 source AMI ID information (you can find that information on your AWS account)
 }
 
 variable "subnet_id" {
@@ -26,4 +26,10 @@ variable "subnet_id" {
 variable "security_group_id" {
   type    = string
   default = "sg-00000w0000" #SG ID information (you can find that information on your AWS account)
+}
+
+variable "stig_severity_tags" {
+  type        = list(string)
+  description = "STIG severity tiers to apply: high_severity (CAT I), medium_severity (CAT II), low_severity (CAT III)"
+  default     = ["high_severity", "medium_severity", "low_severity"]
 }

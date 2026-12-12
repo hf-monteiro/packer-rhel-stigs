@@ -5,20 +5,18 @@ build {
     ssh_username = "ec2-user"
   }
 
-  provisioner "file" {
-    source      = "../ansible_rhel7_stig"
-    destination = "/tmp/"
-  }
-
+  # Runs from the Packer host over SSH. RHEL 9 ships Python 3.9, so nothing needs
+  # to be installed on the instance first. galaxy_file installs the
+  # RedHatOfficial.rhel9_stig role and its collections on the Packer host.
   provisioner "ansible" {
-    playbook_file = "../ansible_rhel7_stig/install_ansible.yml"
-  }
-
-  provisioner "shell" {
-    inline = [
-      "ansible-playbook -i /tmp/ansible_rhel7_stig/inventory -c local --tags low_severity --skip-tags sudo_remove_nopasswd /tmp/ansible_rhel7_stig/apply_stigs.yml",
-      "ansible-playbook -i /tmp/ansible_rhel7_stig/inventory -c local --tags medium_severity --skip-tags sudo_remove_nopasswd /tmp/ansible_rhel7_stig/apply_stigs.yml",
-      "ansible-playbook -i /tmp/ansible_rhel7_stig/inventory -c local --tags high_severity --skip-tags sudo_remove_nopasswd /tmp/ansible_rhel7_stig/apply_stigs.yml"
+    playbook_file = "../ansible/apply_stigs.yml"
+    galaxy_file   = "../ansible/requirements.yml"
+    user          = "ec2-user"
+    use_proxy     = false
+    extra_arguments = [
+      "--tags", join(",", var.stig_severity_tags),
+      # Keep passwordless sudo for ec2-user so Packer can finish the build
+      "--skip-tags", "sudo_remove_nopasswd",
     ]
   }
 

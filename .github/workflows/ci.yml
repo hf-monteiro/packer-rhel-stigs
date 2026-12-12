@@ -41,12 +41,13 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ansible_rhel7_stig
+        working-directory: ansible
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
       - run: pip install "ansible-core>=2.18"
+      - run: ansible-galaxy role install -r requirements.yml
       - run: ansible-galaxy collection install -r requirements.yml
-      - run: ansible-playbook -i inventory --syntax-check apply_stigs.yml install_ansible.yml
+      - run: ansible-playbook -i inventory --syntax-check apply_stigs.yml

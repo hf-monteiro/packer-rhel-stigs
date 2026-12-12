@@ -1,5 +1,4 @@
 ---
-working_directory: /home/ec2-user
 sebool_ssh_sysadm_login: false
 users_list:
     - { state: present,   name: root,       password: "@AnyPassword@",  update_password: "always",  uid: "0",     create_home: true,  home: "/root" }
